@@ -1,0 +1,3 @@
+# FileTweek Android privacy policy
+
+FileTweek by KAIWALYAAI processes files locally on your device. It accesses only folders you select through Android’s system folder picker. Files, filenames, timestamps, file sizes and hashes are used locally to identify duplicates, compare folders and organize selected files. This app does not collect, transmit, share or sell personal information. It does not include advertising or analytics and requests no network permission. The app can move or delete selected files only when you confirm the proposed changes. Android's document provider may have its own access or synchronization policies. You can stop access by closing the app or revoking system access. For support, use https://github.com/kaiwalya19/FileTweekApp/issues.
