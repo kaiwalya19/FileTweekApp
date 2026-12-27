@@ -1,0 +1,27 @@
+plugins { id 'com.android.application' }
+android {
+    namespace 'com.kaiwalyaai.filetweek'
+    compileSdk 36
+    defaultConfig {
+        applicationId 'com.kaiwalyaai.filetweek'
+        minSdk 26
+        targetSdk 36
+        versionCode 1
+        versionName '1.0.0'
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    if (System.getenv('FILETWEEK_KEYSTORE')) {
+        signingConfigs {
+            release {
+                storeFile file(System.getenv('FILETWEEK_KEYSTORE'))
+                storePassword System.getenv('FILETWEEK_STORE_PASSWORD')
+                keyAlias System.getenv('FILETWEEK_KEY_ALIAS')
+                keyPassword System.getenv('FILETWEEK_KEY_PASSWORD')
+            }
+        }
+        buildTypes.release.signingConfig signingConfigs.release
+    }
+}
