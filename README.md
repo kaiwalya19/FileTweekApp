@@ -1,15 +1,24 @@
 # FileTweek — smart file comparison and safe replacement
 
-[![CI](https://github.com/kaiwalya19/FileTweekApp/actions/workflows/ci.yml/badge.svg)](https://github.com/kaiwalya19/FileTweekApp/actions/workflows/ci.yml)
+[![CI](https://github.com/kaiwalya19/FileTweekApp/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/kaiwalya19/FileTweekApp/actions/workflows/ci.yml)
+[![PyPI version](https://img.shields.io/pypi/v/filetweek)](https://pypi.org/project/filetweek/)
+[![Python versions](https://img.shields.io/pypi/pyversions/filetweek)](https://pypi.org/project/filetweek/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://github.com/kaiwalya19/FileTweekApp/blob/main/LICENSE)
 
 FileTweek is a free, offline Python utility to compare folders by filename, modification timestamp, byte size, and optionally SHA-256 content hash. It supports a desktop GUI and command-line tool, with configurable copy/replace policies and a preview-first workflow.
 
 ## Installation
 
-Requires Python 3.10 or later. After the first release on PyPI:
+Install the published package from [PyPI](https://pypi.org/project/filetweek/). Requires Python 3.10 or later; no third-party runtime dependencies. On Linux, the optional desktop GUI may require an OS-specific Tkinter package.
 
 ```bash
 python -m pip install filetweek
+```
+
+Upgrade an existing installation:
+
+```bash
+python -m pip install --upgrade filetweek
 ```
 
 For development directly from GitHub:
@@ -85,9 +94,9 @@ python -m build
 python -m twine check dist/*
 ```
 
-## PyPI trusted publishing
+## PyPI trusted publishing (maintainers)
 
-This repository uses GitHub Actions OIDC Trusted Publishing (no stored PyPI API token). Register these exact values under the **new PyPI project** form:
+This repository uses GitHub Actions OIDC Trusted Publishing (no stored PyPI API token). The published project uses the following Trusted Publisher configuration:
 
 | Field | Value |
 |---|---|
@@ -99,7 +108,7 @@ This repository uses GitHub Actions OIDC Trusted Publishing (no stored PyPI API 
 
 Create a GitHub Environment named `pypi` under **Settings → Environments**. Recommended: restrict deployments to trusted releases and configure required reviewers as appropriate to your security needs.
 
-Create a GitHub release with tag `v0.1.0` **after** registering the pending Trusted Publisher. The `publish.yml` workflow checks the release tag against `pyproject.toml`, builds the sdist/wheel, checks metadata, and publishes with OIDC. Publishing cannot be completed by repository changes alone; the PyPI account holder must register the publisher. Check that the name `filetweek` is available on PyPI; if not, rename the project and PyPI URL in `pyproject.toml` and the publishing workflow consistently.
+For future releases, update the version in `pyproject.toml`, run the tests and build checks, then publish a GitHub release whose tag matches the version (for example, `v0.1.1` for version `0.1.1`). The `publish.yml` workflow validates the tag, builds and checks both distributions, and publishes with OIDC. The existing Trusted Publisher must remain active on PyPI. Published versions cannot be overwritten.
 
 ## Windows executable
 
@@ -112,4 +121,5 @@ pyinstaller --onefile --windowed --name FileTweek main.py
 
 Output is in `dist/`; building an EXE is separate from publishing Python packages to PyPI.
 
-Homepage: [kaiwalyaai.com/filetweek](https://kaiwalyaai.com/filetweek/) · [Issues](https://github.com/kaiwalya19/FileTweekApp/issues)
+Homepage: [kaiwalyaai.com/filetweek](https://kaiwalyaai.com/filetweek/) · [PyPI](https://pypi.org/project/filetweek/) · [Issues](https://github.com/kaiwalya19/FileTweekApp/issues)
+
